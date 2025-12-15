@@ -1,8 +1,16 @@
+using ECommerce_MyApp.Infrastructure;
+using Microsoft.EntityFrameworkCore; // Add this using directive for DbContextOptionsBuilder extensions
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseOracle(
+        builder.Configuration.GetConnectionString("ConnStr")
+    )
+);
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -23,3 +31,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
