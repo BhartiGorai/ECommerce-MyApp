@@ -11,5 +11,6 @@ namespace ECommerce_MyApp.Infrastructure
     public interface IAuthService
     {
         Task<bool> RegisterAsync(RegisterRequest request);
+        string LoginAsync(LoginRequest request);
     }
 }

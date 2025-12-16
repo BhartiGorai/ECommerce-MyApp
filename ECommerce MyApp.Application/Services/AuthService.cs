@@ -3,6 +3,8 @@ using ECommerce_MyApp.Domain.Entities;
 using ECommerce_MyApp.Domain.DTOs;
 using ECommerce_MyApp.Infrastructure.Database;
 using ECommerce_MyApp.Application.Helpers;
+using Oracle.ManagedDataAccess.Client;
+using ECommerce_MyApp.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace ECommerce_MyApp.Application.Services
@@ -11,7 +13,7 @@ namespace ECommerce_MyApp.Application.Services
     {
         private readonly AppDbContext _context;
         private readonly EncryptionHelper _encryption;
-
+        private readonly IToken _tokenService;
         public AuthService(AppDbContext context, EncryptionHelper encryptionHelper)
         {
             _context = context;
@@ -42,6 +44,22 @@ namespace ECommerce_MyApp.Application.Services
             {
                 throw new Exception("Register error: " + ex.Message);
             }
+        }
+
+        public string LoginAsync(LoginRequest request)
+        {
+            var user = _context.Users.AsNoTracking().FirstOrDefault(u => u.EMAIL == request.Email);
+
+            if (user == null)
+                return "USER_NOT_FOUND";
+
+            var decryptedPassword = _encryption.Decrypt(user.PASSWORD);
+
+            if (decryptedPassword != request.Password)
+                return "INVALID_PASSWORD";
+
+            // Return the token
+            return _tokenService.CreateToken(user);
         }
     }
 }
