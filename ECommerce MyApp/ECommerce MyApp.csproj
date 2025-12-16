@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ECommerce MyApp.Infrastructure\ECommerce MyApp.Infrastructure.csproj" />
+    <ProjectReference Include="..\ECommerce MyApp.Application\ECommerce MyApp.Application.csproj" />
   </ItemGroup>
 
 </Project>

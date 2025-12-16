@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ECommerce_MyApp.Application.DTOs
+namespace ECommerce_MyApp.Domain.DTOs
 {
     public class LoginRequest
     {
