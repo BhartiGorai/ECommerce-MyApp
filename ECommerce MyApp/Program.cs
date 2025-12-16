@@ -1,3 +1,6 @@
+
+
+using ECommerce_MyApp.Application.Interfaces;
 using ECommerce_MyApp.Application.Services;
 using ECommerce_MyApp.Infrastructure;
 using ECommerce_MyApp.Infrastructure.Database;
@@ -17,6 +20,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IPaymentService, PaymentService>();
 
 var app = builder.Build();
 
